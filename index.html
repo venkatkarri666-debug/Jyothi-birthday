@@ -30,7 +30,7 @@
     }
     button { font: inherit; cursor: pointer; border: 0; }
 
-    /* Top Bunting & String Lights (persistent festive vibe) */
+    /* Top Bunting & String Lights */
     .top-garland {
       position: fixed; top: 0; left: 0; width: 100%; height: 120px;
       pointer-events: none; z-index: 30;
@@ -43,18 +43,6 @@
       0% { opacity: 0.7; transform: scale(0.95); }
       100% { opacity: 1; transform: scale(1.12); }
     }
-
-    /* Global Music Toggle Button */
-    #global-music-btn {
-      position: fixed; top: 14px; right: 14px; z-index: 950;
-      background: rgba(7, 45, 39, 0.85); color: var(--gold);
-      border: 2px solid var(--gold); border-radius: 999px;
-      padding: 7px 14px; font-size: 0.78rem; font-weight: 700; max-width: calc(100vw - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: 0.2s;
-    }
-    #global-music-btn:hover { background: rgba(255,209,102,0.2); transform: scale(1.04); }
 
     /* Screens */
     .screen {
@@ -194,11 +182,9 @@
     #transitionFX.cinema:after { content: '✨ HAPPY BIRTHDAY JYOTHI ✨'; position: absolute; left: 0; right: 0; top: 50%; text-align: center; transform: translateY(-50%); font-weight: 700; font-size: clamp(18px, 3.5vw, 32px); letter-spacing: .2em; color: var(--gold); }
     @keyframes cinemaFlash { 0%{opacity:0} 20%,70%{opacity:1} 100%{opacity:0} }
 
-    /* Welcome Floating Elements */
     .float-el { position: absolute; font-size: 2.2rem; opacity: 0.8; animation: floatBob 6s ease-in-out infinite; pointer-events: none; }
     @keyframes floatBob { 50% { transform: translateY(-20px) rotate(8deg); } }
 
-    /* Letter Paper */
     .paper {
       background: var(--cream); color: var(--ink);
       border-radius: 18px; padding: clamp(24px, 5vw, 44px);
@@ -211,7 +197,6 @@
     .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--red); vertical-align: -2px; animation: blink 0.8s infinite; }
     @keyframes blink { 50% { opacity: 0; } }
 
-    /* Gift Cards */
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 26px auto; max-width: 680px; }
     .gift-card {
       background: linear-gradient(160deg, rgba(16,94,82,0.95), rgba(7,51,45,0.95));
@@ -228,22 +213,102 @@
 
     /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(4, 20, 18, 0.78);
-      backdrop-filter: blur(6px); display: none;
-      align-items: center; justify-content: center; padding: 18px; z-index: 800;
+      position: fixed; inset: 0; background: rgba(4, 20, 18, 0.82);
+      backdrop-filter: blur(8px); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 800;
     }
-    .modal-bg.open { display: flex; animation: fadeIn 0.25s ease; }
+    .modal-bg.open { display: flex; animation: fadeIn 0.3s ease; }
     .modal-card {
       background: var(--cream); color: var(--ink);
-      border-radius: 22px; padding: 28px 24px;
+      border-radius: 22px; padding: 26px 22px;
       max-width: 440px; width: 100%; text-align: center;
       box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 5px rgba(255,209,102,0.5);
       border: 2px dashed #e5b869; position: relative;
+      max-height: 92dvh; overflow-y: auto;
     }
     .modal-card p { color: #3d2e28; }
 
     /* =========================================
-       3. EXACT CLASSIC CAKE SCENE + BALLOONS + FALLING NOTE
+       SMOOTH POLAROID PHOTO VAULT MODAL
+       ========================================= */
+    .vault-card {
+      max-width: 520px; width: 100%; padding: 22px 20px 20px;
+      background: linear-gradient(180deg, #fffdf5 0%, #fff6e0 100%);
+    }
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+      border: 1px solid #eadcc6;
+      margin: 10px auto 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .polaroid-img-wrap {
+      width: 100%;
+      height: clamp(270px, 46vh, 390px);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1a1a1a;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .polaroid-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 20%;
+      border-radius: 8px; display: block;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .polaroid-img-wrap img.slide-out-left { opacity: 0; transform: translateX(-28px) scale(0.95); }
+    .polaroid-img-wrap img.slide-out-right { opacity: 0; transform: translateX(28px) scale(0.95); }
+    .polaroid-img-wrap img.slide-in-start-right { opacity: 0; transform: translateX(28px) scale(0.96); transition: none; }
+    .polaroid-img-wrap img.slide-in-start-left { opacity: 0; transform: translateX(-28px) scale(0.96); transition: none; }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.38rem, 3.8vw, 1.68rem);
+      color: var(--ink);
+      margin-top: 12px;
+      line-height: 1.25;
+      min-height: 2.6em;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .polaroid-caption.fade-out { opacity: 0; transform: translateY(6px); }
+
+    .vault-dots {
+      display: flex; justify-content: center; align-items: center;
+      gap: 8px; margin: 6px 0 14px; flex-wrap: wrap;
+    }
+    .vault-dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: rgba(44,33,29,0.22); border: 0; padding: 0;
+      transition: width 0.25s ease, background 0.25s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .vault-dot.active {
+      width: 26px; background: var(--red); transform: scale(1.05);
+    }
+    .vault-nav {
+      display: flex; justify-content: center; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .vault-ctrl-btn {
+      background: #f5ebd4; color: var(--ink);
+      border: 1.5px solid #d9c39b; border-radius: 999px;
+      padding: 8px 16px; font-weight: 700; font-size: 0.9rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .vault-ctrl-btn:hover { background: #ffe49c; transform: translateY(-1px); }
+    .vault-ctrl-btn.playing {
+      background: var(--red); color: #fff; border-color: var(--red-dark);
+    }
+
+    /* =========================================
+       3. CAKE SCENE
        ========================================= */
     #cake-screen {
       background: radial-gradient(circle at 50% 62%, #2c2442 0%, #171429 60%, #0e0c1a 100%);
@@ -264,7 +329,6 @@
     .pennant-flag { transform-origin: left center; animation: pennantWave 3.8s ease-in-out infinite; }
     @keyframes pennantWave { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-1.8deg) skewY(1deg)} }
 
-    /* Side Balloons on either side of the cake */
     .side-balloon-cluster {
       position: absolute; bottom: 52px; width: clamp(115px, 19vw, 195px);
       pointer-events: none; z-index: 4;
@@ -273,7 +337,6 @@
     .side-balloon-cluster.left { left: 1%; }
     .side-balloon-cluster.right { right: 1%; animation-delay: -2.1s; }
     @keyframes clusterFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-12px) rotate(1.5deg)} }
-    @media(max-width: 640px) { .side-balloon-cluster { width: 92px; opacity: 0.9; bottom: 90px; } }
 
     .cake-stage { width: min(460px, 94vw); margin: 14px auto 6px; position: relative; z-index: 6; }
     .candle-flame {
@@ -283,7 +346,6 @@
     .candle-flame.lit { opacity: 1; transform: scale(1); animation: flicker 0.18s infinite alternate; }
     @keyframes flicker { 0%{transform:scale(1) rotate(-2deg)} 100%{transform:scale(1.04,0.95) rotate(2deg)} }
 
-    /* Cut Gap & Slice Serving Animation */
     #cut-wedge-gap, #served-slice { opacity: 0; transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.22,1,0.36,1); }
     #cake-stage.sliced #cut-wedge-gap { opacity: 1; }
     #cake-stage.sliced #served-slice { opacity: 1; transform: translate(6px, 0); }
@@ -292,9 +354,7 @@
       pointer-events: none; opacity: 0; transform: translate(60px, -40px) rotate(-18deg);
       z-index: 12;
     }
-    #cake-stage.cutting #human-knife {
-      animation: humanCut 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-    }
+    #cake-stage.cutting #human-knife { animation: humanCut 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
     @keyframes humanCut {
       0% { opacity: 0; transform: translate(60px, -45px) rotate(-20deg); }
       20% { opacity: 1; transform: translate(8px, 60px) rotate(-10deg); }
@@ -326,7 +386,6 @@
     }
     @keyframes riseSmoke { 0%{transform:translate(-50%,0) scale(.6);opacity:.8} 100%{transform:translate(calc(-50% + var(--drift,12px)),-90px) scale(2.8);opacity:0} }
 
-    /* Falling Note from the Top (dropped down after blowing candles) */
     #envelope-balloon-wrap {
       position: fixed; top: -240px; left: 50%; transform: translateX(-50%);
       z-index: 650; display: flex; flex-direction: column; align-items: center;
@@ -340,7 +399,7 @@
     @keyframes gentleBobFixed { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-10px)} }
 
     /* =========================================
-       4. ENCHANTED GARDEN MINI-GAMES & VOICE
+       4. ENCHANTED GARDEN
        ========================================= */
     .garden-panel {
       background: rgba(7, 45, 39, 0.82);
@@ -389,14 +448,6 @@
     .mem-card.flipped, .mem-card.matched { background: var(--cream); color: var(--ink); }
     .mem-card.matched { border-color: #4ade80; box-shadow: 0 0 12px rgba(74,222,128,0.5); }
 
-    select.voice-select {
-      background: rgba(255,255,255,0.14); color: #fff;
-      border: 1.5px solid rgba(255,209,102,0.6); border-radius: 999px;
-      padding: 9px 16px; font-family: inherit; max-width: 100%; margin: 8px 4px;
-      font-size: 0.92rem;
-    }
-    select.voice-select option { color: #111; background: #fff; }
-
     #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 700; }
     #toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
@@ -406,7 +457,6 @@
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Responsive parity for both mobile and desktop */
     @media (max-width: 640px) {
       .top-garland { height: 78px; }
       .pennant-wrap { left: 6px; top: 68px; width: 122px; }
@@ -415,19 +465,14 @@
       .side-balloon-cluster.right { right: -6px; }
       .cake-stage { width: min(330px, 92vw); margin: 10px auto 4px; }
       #envelope-balloon-wrap.show { top: 76px; }
-      .modal-card { max-height: 86dvh; overflow-y: auto; padding: 22px 18px; }
+      .modal-card { padding: 20px 16px; }
       .lock-card { width: min(350px, 94vw); padding: 22px 16px 20px; }
       .pin-key { height: 48px; }
       .garden-panel { padding: 18px 12px; }
       .mem-grid { max-width: 300px; gap: 8px; }
       .mem-card { height: 60px; font-size: 1.5rem; }
       .pop-balloon { width: 64px; height: 78px; font-size: 0.85rem; }
-    }
-
-    @media (max-width: 400px) {
-      .side-balloon-cluster { width: 64px; bottom: 124px; opacity: 0.8; }
-      .cake-stage { width: 96vw; }
-      .btn-pill { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+      .polaroid-img-wrap { height: 280px; }
     }
   </style>
 </head>
@@ -465,8 +510,7 @@
     <circle class="bulb" cx="1050" cy="68" r="5.5" fill="#ffe899" style="animation-delay:.4s"/>
   </svg>
 
-
-  <!-- Falling Red Balloon Carrying Note (drops from top after blowing out candles) -->
+  <!-- Falling Red Balloon Carrying Note -->
   <div id="envelope-balloon-wrap" role="button" tabindex="0" onclick="openCardModal()">
     <svg width="96" height="142" viewBox="0 0 110 155" style="filter:drop-shadow(0 12px 18px rgba(0,0,0,0.45));">
       <path d="M 55 82 Q 50 98 55 112" stroke="#fff" stroke-width="2" fill="none"/>
@@ -482,12 +526,11 @@
     <span style="background:var(--gold);color:#2b1d05;font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.3);">tap note to open 💌</span>
   </div>
 
-  <!-- Transition FX & Confetti -->
   <div id="transitionFX" aria-hidden="true"></div>
   <canvas id="confetti-canvas"></canvas>
   <div id="toast"></div>
 
-  <!-- 1. DOUBLE-CURTAIN WAX-SEAL VAULT LOCK (PIN: 2412) -->
+  <!-- 1. VAULT LOCK (PIN: 2412) -->
   <div id="vaultLock" role="dialog" aria-modal="true" aria-label="Birthday Vault Lock">
     <div class="curtain left"></div>
     <div class="curtain right"></div>
@@ -579,11 +622,10 @@
     </div>
   </section>
 
-  <!-- 6. EXACT CLASSIC CAKE + SIDE BALLOONS + FALLING NOTE + HUMAN CUT GAP -->
+  <!-- 6. CAKE -->
   <section class="screen" id="cake-screen">
     <div id="warm-glow"></div>
 
-    <!-- Waving Red Pennant Flag "JYOTHI" -->
     <div class="pennant-wrap">
       <svg viewBox="0 0 280 120" style="width:100%;height:auto;">
         <rect x="14" y="6" width="10" height="108" rx="5" fill="#c9935b" stroke="#6b4423" stroke-width="2"/>
@@ -596,7 +638,6 @@
       </svg>
     </div>
 
-    <!-- Left Balloon Cluster beside Cake -->
     <div class="side-balloon-cluster left">
       <svg viewBox="0 0 200 320" style="width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.35));">
         <path d="M 55 150 Q 80 220 95 305" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" fill="none"/>
@@ -607,7 +648,6 @@
         <ellipse cx="56" cy="126" rx="32" ry="38" fill="#e63946"/>
         <ellipse cx="88" cy="164" rx="29" ry="34" fill="#ffd166"/>
         <ellipse cx="44" cy="110" rx="8" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-18 44 110)"/>
-        <!-- Gift Box (Left) -->
         <g transform="translate(22, 232)">
           <rect x="0" y="18" width="76" height="58" rx="8" fill="#e63946" stroke="#9e1b26" stroke-width="2.5"/>
           <rect x="-5" y="6" width="86" height="18" rx="5" fill="#ff5a67" stroke="#9e1b26" stroke-width="2"/>
@@ -616,7 +656,6 @@
           <path d="M 38 8 C 22 -8, 12 4, 34 10" fill="#ffd166" stroke="#b87d00" stroke-width="1.5"/>
           <path d="M 38 8 C 54 -8, 64 4, 42 10" fill="#ffd166" stroke="#b87d00" stroke-width="1.5"/>
         </g>
-        <!-- Small Gift Box (Left) -->
         <g transform="translate(106, 256)">
           <rect x="0" y="14" width="56" height="42" rx="6" fill="#06d6a0" stroke="#058c68" stroke-width="2"/>
           <rect x="-4" y="4" width="64" height="14" rx="4" fill="#2ee8b5" stroke="#058c68" stroke-width="1.8"/>
@@ -626,7 +665,6 @@
       </svg>
     </div>
 
-    <!-- Right Balloon Cluster beside Cake -->
     <div class="side-balloon-cluster right">
       <svg viewBox="0 0 200 320" style="width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.35));">
         <path d="M 65 142 Q 95 220 115 305" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" fill="none"/>
@@ -637,7 +675,6 @@
         <ellipse cx="156" cy="122" rx="31" ry="37" fill="#4cc9f0"/>
         <ellipse cx="126" cy="164" rx="29" ry="34" fill="#06d6a0"/>
         <ellipse cx="102" cy="60" rx="8" ry="13" fill="rgba(255,255,255,0.35)" transform="rotate(-18 102 60)"/>
-        <!-- Gift Box (Right) -->
         <g transform="translate(96, 232)">
           <rect x="0" y="18" width="76" height="58" rx="8" fill="#4cc9f0" stroke="#2589bd" stroke-width="2.5"/>
           <rect x="-5" y="6" width="86" height="18" rx="5" fill="#72daf8" stroke="#2589bd" stroke-width="2"/>
@@ -646,7 +683,6 @@
           <path d="M 38 8 C 22 -8, 12 4, 34 10" fill="#ffd166" stroke="#b87d00" stroke-width="1.5"/>
           <path d="M 38 8 C 54 -8, 64 4, 42 10" fill="#ffd166" stroke="#b87d00" stroke-width="1.5"/>
         </g>
-        <!-- Small Gift Box (Right) -->
         <g transform="translate(30, 256)">
           <rect x="0" y="14" width="56" height="42" rx="6" fill="#ffd166" stroke="#b87d00" stroke-width="2"/>
           <rect x="-4" y="4" width="64" height="14" rx="4" fill="#ffe18d" stroke="#b87d00" stroke-width="1.8"/>
@@ -660,9 +696,7 @@
       <h2 id="cake-headline" style="margin-bottom:4px;">strike a match</h2>
       <p id="cake-subline" style="margin-top:0;font-size:0.98rem;">click the matchbox below to light Jyothi's candles</p>
 
-      <!-- Classic Chocolate Drip Cake SVG + Cut Gap + Served Slice -->
       <div class="cake-stage" id="cake-stage">
-        <!-- Animated Human Hand Holding Knife -->
         <svg id="human-knife" viewBox="0 0 180 100">
           <path d="M 10 68 L 95 44 L 98 56 L 14 78 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
           <path d="M 12 72 L 96 49" stroke="#fff" stroke-width="1.5"/>
@@ -672,27 +706,18 @@
         </svg>
 
         <svg id="cake-svg" viewBox="0 0 460 350" style="width:100%;height:auto;overflow:visible;">
-          <!-- Cake Stand -->
           <ellipse cx="210" cy="328" rx="88" ry="12" fill="rgba(0,0,0,0.3)"/>
           <path d="M 182 280 L 238 280 L 250 320 L 170 320 Z" fill="#e2e8f0"/>
           <ellipse cx="210" cy="320" rx="44" ry="8" fill="#cbd5e1"/>
           <ellipse cx="210" cy="280" rx="164" ry="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
           <ellipse cx="210" cy="283" rx="152" ry="16" fill="#e2e8f0"/>
-
-          <!-- Cake Body -->
           <ellipse cx="210" cy="270" rx="132" ry="15" fill="rgba(30,15,10,0.35)"/>
           <path d="M 78 170 L 78 256 A 132 18 0 0 0 342 256 L 342 170 Z" fill="#5c3317"/>
           <path d="M 78 216 A 132 18 0 0 0 342 216 L 342 227 A 132 18 0 0 1 78 227 Z" fill="#d4a373"/>
           <path d="M 78 250 A 132 18 0 0 0 342 250 L 342 256 A 132 18 0 0 1 78 256 Z" fill="#46250f"/>
-
-          <!-- Top Frosting -->
           <ellipse cx="210" cy="170" rx="132" ry="22" fill="#fff8eb"/>
-          <!-- Caramel Drips -->
           <path d="M 78 170 A 132 22 0 0 0 342 170 L 342 183 C 330 193, 326 214, 316 214 C 306 214, 306 184, 290 186 C 276 188, 272 224, 258 224 C 244 224, 246 190, 228 190 C 210 190, 208 216, 194 216 C 180 216, 180 190, 162 188 C 144 186, 142 222, 128 222 C 114 222, 116 188, 100 184 C 86 180, 86 198, 78 190 Z" fill="#f4a261"/>
-          <!-- White Swirl Drips -->
           <path d="M 78 170 A 132 22 0 0 0 342 170 L 342 176 C 324 182, 322 197, 308 197 C 296 197, 296 180, 280 182 C 266 184, 262 202, 248 202 C 234 202, 234 184, 214 184 C 196 184, 194 201, 178 201 C 162 201, 162 183, 144 181 C 128 179, 124 199, 110 199 C 96 199, 94 182, 78 176 Z" fill="#fffdf7"/>
-
-          <!-- Sprinkles & Cherries -->
           <rect x="118" y="164" width="9" height="3.5" rx="1.7" fill="#e63946" transform="rotate(-22 118 164)"/>
           <rect x="150" y="173" width="9" height="3.5" rx="1.7" fill="#06d6a0" transform="rotate(18 150 173)"/>
           <rect x="185" y="161" width="9" height="3.5" rx="1.7" fill="#4cc9f0" transform="rotate(-10 185 161)"/>
@@ -702,19 +727,13 @@
           <circle cx="166" cy="174" r="6" fill="#c1121f"/>
           <circle cx="222" cy="176" r="6.5" fill="#d62828"/>
           <circle cx="282" cy="171" r="6" fill="#c1121f"/>
-
-          <!-- Cursive Frosting Name -->
           <text x="192" y="252" text-anchor="middle" fill="#fffdf7" font-family="Pacifico,cursive" font-size="36" style="filter:drop-shadow(0 2px 2px rgba(0,0,0,0.45));">Jyothi</text>
-
-          <!-- Hollow Cut Wedge Gap (revealed after slicing) -->
           <g id="cut-wedge-gap">
             <polygon points="274,174 342,170 330,192 276,184" fill="#3b1f0e"/>
             <polygon points="274,174 330,192 330,264 274,248" fill="#6b3e1e"/>
             <polygon points="274,212 330,228 330,239 274,223" fill="#f3d5a5"/>
             <polygon points="274,174 282,174 282,250 274,248" fill="#2d170a"/>
           </g>
-
-          <!-- Removed Slice Resting Solidly on a Side Plate -->
           <g id="served-slice" transform="translate(-14, 0)">
             <ellipse cx="400" cy="306" rx="52" ry="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
             <ellipse cx="400" cy="308" rx="46" ry="9" fill="#e2e8f0"/>
@@ -724,13 +743,10 @@
             <circle cx="398" cy="246" r="5" fill="#d62828"/>
             <text x="400" y="334" text-anchor="middle" fill="#ffd166" font-family="Fredoka,sans-serif" font-size="13" font-weight="700">For you, Jyothi 💗</text>
           </g>
-
-          <!-- 5 Interactive Candles -->
           <g id="candles-layer"></g>
         </svg>
       </div>
 
-      <!-- Controls -->
       <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px;">
         <button type="button" id="matchbox-btn" class="btn-pill" onclick="handleMatchboxClick()">🔥 Strike Match</button>
         <button type="button" id="wish-made-btn" class="btn-pill" style="display:none;" onclick="goToBlowPhase()">✨ Wish Made</button>
@@ -759,14 +775,14 @@
     </div>
   </section>
 
-  <!-- 8. ENCHANTED BIRTHDAY GARDEN -->
+  <!-- 8. ENCHANTED GARDEN (Telugu Voice Wish Removed) -->
   <section class="screen" id="enchanted">
     <div class="wrap">
-      <div class="eyebrow">Games, Wishes & Voices</div>
+      <div class="eyebrow">Games & Surprises</div>
       <h1>The Enchanted <span style="color:var(--gold);">Garden</span> ✨</h1>
-      <p>Play all three little birthday games and hear your wish in Indian languages!</p>
+      <p>Play all three little birthday games to unlock your secret Photo Vault!</p>
 
-      <!-- Game 1: Detailed 12-Dot Star/Crown/Heart Constellation -->
+      <!-- Game 1: 12-Star Heart Constellation -->
       <div class="garden-panel">
         <div class="eyebrow">Game 1 • Constellation Reveal</div>
         <h2 style="font-size:1.6rem;margin:4px 0;">Connect the 12 Stars (1 → 12) ✨</h2>
@@ -779,7 +795,7 @@
         <button type="button" class="btn-ghost" onclick="resetStars()">Reset Stars ↻</button>
       </div>
 
-      <!-- Game 2: Balloon Pop ("You" "are" "very" "special" "to me") -->
+      <!-- Game 2: 5 Pop Balloons -->
       <div class="garden-panel">
         <div class="eyebrow">Game 2 • Pop to Reveal</div>
         <h2 style="font-size:1.6rem;margin:4px 0;">Pop the 5 Balloons 🎈</h2>
@@ -787,38 +803,23 @@
         <div class="pop-grid" id="popGrid"></div>
       </div>
 
-      <!-- Game 3: Birthday Memory Match -->
+      <!-- Game 3: 6-Pair Memory Match -> Unlocks Photo Vault -->
       <div class="garden-panel">
         <div class="eyebrow">Game 3 • Memory Match</div>
         <h2 style="font-size:1.6rem;margin:4px 0;">Match the Birthday Pairs 🃏</h2>
-        <p id="memStatus" style="font-size:0.95rem;">Find all 6 matching pairs!</p>
+        <p id="memStatus" style="font-size:0.95rem;">Find all 6 matching pairs to unlock the Photo Vault! 📸</p>
         <div class="mem-grid" id="memGrid"></div>
-        <button type="button" class="btn-ghost" onclick="initMemoryGame()">Shuffle Again ↻</button>
-      </div>
-
-      <!-- Voice Wish (Unified Dropdown with Indian Languages, Telugu Default) -->
-      <div class="garden-panel">
-        <div class="eyebrow">Birthday Note & Telugu Voice Wish</div>
-        <h2 style="font-size:1.6rem;margin:4px 0;">A Birthday Wish for Jyothi 💌</h2>
-        <div style="margin:8px 0;">
-          <span style="display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,209,102,0.2);border:1px solid var(--gold);color:#fff3c4;font-weight:700;">English Note • Telugu Voice (te-IN)</span>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn-ghost" onclick="initMemoryGame()">Shuffle Again ↻</button>
+          <button type="button" class="btn-pill" id="vaultBtn" style="display:none;" onclick="openPhotoVault()">Open Photo Vault 📸</button>
         </div>
-        <p id="voicePreview" style="font-size:1.02rem;background:rgba(0,0,0,0.22);padding:14px 16px;border-radius:14px;line-height:1.7;"></p>
-        <div>
-          <select id="voiceSelect" class="voice-select" aria-label="Choose Device Voice"></select>
-        </div>
-        <div style="margin-top:8px;">
-          <button type="button" class="btn-pill btn-red" onclick="speakWish()">🔊 Play Voice Wish</button>
-          <button type="button" class="btn-ghost" onclick="stopWish()">⏹ Stop</button>
-        </div>
-        <p id="soundStatus" style="font-size:0.85rem;color:var(--gold);margin-top:8px;">Ready whenever you are ✨</p>
       </div>
 
       <button type="button" class="btn-ghost" onclick="go('final')">Back to Finale 💗</button>
     </div>
   </section>
 
-  <!-- Custom Matchstick Cursor -->
+  <!-- Matchstick Cursor -->
   <div id="match-cursor">
     <svg viewBox="0 0 110 36" width="110" height="36">
       <rect x="18" y="15" width="88" height="6" rx="3" fill="#d9a066" stroke="#7c4f24" stroke-width="1.2"/>
@@ -851,16 +852,43 @@
     </div>
   </div>
 
+  <!-- Photo Vault Modal (All 7 Photos with Smooth Sliding/Fading Transitions) -->
+  <div class="modal-bg" id="photoVaultModal" onclick="if(event.target===this)closePhotoVault()">
+    <div class="modal-card vault-card">
+      <div class="eyebrow" style="color:var(--red-dark);margin-bottom:2px;">Unlocked Surprise Vault</div>
+      <h2 style="color:var(--red);font-size:1.68rem;margin:0 0 4px;">Jyothi's Memory Gallery 📸</h2>
+
+      <div class="polaroid">
+        <div class="polaroid-img-wrap">
+          <img id="vaultImg" src="jyo.jpeg" alt="Jyothi Birthday Memory" onerror="this.src='https://placehold.co/480x600/0f564c/ffd166?text=Jyothi+%E2%9C%A8'">
+        </div>
+        <div class="polaroid-caption" id="vaultCaption">Loading memory...</div>
+      </div>
+
+      <div class="vault-dots" id="vaultDots" aria-label="Photo indicators"></div>
+
+      <div class="vault-nav">
+        <button type="button" class="vault-ctrl-btn" onclick="stepVault(-1)">← Prev</button>
+        <span id="vaultCounter" style="font-size:0.88rem;font-weight:700;min-width:48px;">1 / 7</span>
+        <button type="button" class="vault-ctrl-btn" onclick="stepVault(1)">Next →</button>
+        <button type="button" class="vault-ctrl-btn" id="autoPlayBtn" onclick="toggleAutoPlay()">▶ Auto-Play</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="btn-pill" onclick="closePhotoVault()">Close Vault 💗</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // ---------- Toast ----------
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    // ---------- Sound Effects Engine (NO Background Music) ----------
-    let audioCtx = null, isSpeakingWish = false;
+    // Sound Effects
+    let audioCtx = null;
     function ensureAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -868,105 +896,45 @@
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     }
-    // Warm up AudioContext on first user gesture
     document.addEventListener('pointerdown', () => { ensureAudio(); }, { once: true });
 
-    // Match strike / cracking sound
     function playMatchStrikeSound() {
       ensureAudio(); if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const dur = 0.28;
-      const bufSize = Math.floor(audioCtx.sampleRate * dur);
-      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const now = audioCtx.currentTime, dur = 0.28;
+      const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) {
-        // Scratchy crackling noise envelope
+      for (let i = 0; i < data.length; i++) {
         const crackle = Math.random() > 0.92 ? 1.8 : 0.7;
-        data[i] = (Math.random() * 2 - 1) * crackle * (1 - i / bufSize);
+        data[i] = (Math.random() * 2 - 1) * crackle * (1 - i / data.length);
       }
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      const bp = audioCtx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(1600, now);
-      bp.frequency.exponentialRampToValueAtTime(3600, now + dur);
-      bp.Q.value = 1.4;
-      const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.01, now);
-      g.gain.linearRampToValueAtTime(0.65, now + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
-      src.start(now);
-
-      // Little ignition "fwoomp"
-      const o = audioCtx.createOscillator(), og = audioCtx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(180, now + 0.1);
-      o.frequency.exponentialRampToValueAtTime(520, now + 0.26);
-      og.gain.setValueAtTime(0.001, now + 0.1);
-      og.gain.linearRampToValueAtTime(0.18, now + 0.14);
-      og.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-      o.connect(og); og.connect(audioCtx.destination);
-      o.start(now + 0.1); o.stop(now + 0.36);
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1600, now); bp.frequency.exponentialRampToValueAtTime(3600, now + dur); bp.Q.value = 1.4;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.01, now); g.gain.linearRampToValueAtTime(0.65, now + 0.04); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination); src.start(now);
     }
 
-    // Candle lighting pop + soft flame sparkle
     function playCandleLightSound() {
       ensureAudio(); if (!audioCtx) return;
       const now = audioCtx.currentTime;
-      // Soft flame whoosh
-      const dur = 0.18;
-      const bufSize = Math.floor(audioCtx.sampleRate * dur);
-      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      const lp = audioCtx.createBiquadFilter();
-      lp.type = 'lowpass'; lp.frequency.value = 1400;
-      const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.32, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      src.connect(lp); lp.connect(g); g.connect(audioCtx.destination);
-      src.start(now);
-
-      // Warm bell chime
       const o = audioCtx.createOscillator(), og = audioCtx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(660, now);
-      o.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-      og.gain.setValueAtTime(0.001, now);
-      og.gain.linearRampToValueAtTime(0.16, now + 0.02);
-      og.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      o.connect(og); og.connect(audioCtx.destination);
-      o.start(now); o.stop(now + 0.34);
+      o.type = 'sine'; o.frequency.setValueAtTime(660, now); o.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      og.gain.setValueAtTime(0.001, now); og.gain.linearRampToValueAtTime(0.16, now + 0.02); og.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      o.connect(og); og.connect(audioCtx.destination); o.start(now); o.stop(now + 0.34);
     }
 
-    // Candle blow-out whoosh
     function playBlowSound() {
       ensureAudio(); if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const dur = 0.5;
-      const bufSize = Math.floor(audioCtx.sampleRate * dur);
-      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const now = audioCtx.currentTime, dur = 0.5;
+      const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI);
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      const bp = audioCtx.createBiquadFilter();
-      bp.type = 'bandpass'; bp.frequency.setValueAtTime(750, now); bp.frequency.exponentialRampToValueAtTime(320, now + dur);
-      const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.5, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
-      src.start(now);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI);
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.45, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(g); g.connect(audioCtx.destination); src.start(now);
     }
 
-    // Stubs so any existing calls stay safe
-    function setPageTrack() {}
-    function duckMusic() {}
-
-    // ---------- Double-Curtain Wax-Seal Lock (PIN: 2412) ----------
+    // Vault Lock (PIN: 2412)
     let enteredPin = '';
     function updatePinDots() {
       document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < enteredPin.length));
@@ -996,7 +964,7 @@
       else if (e.key === 'Escape') pinClear();
     });
 
-    // ---------- Page Transitions ----------
+    // Transitions
     const transitionMap = {
       'welcome>letter': 'balloon',
       'letter>friendship': 'book',
@@ -1031,22 +999,17 @@
     let letterStarted = false;
     function go(id) {
       if (navLocked) return;
-      // Hide falling balloon note when leaving cake screen
-      if (id !== 'cake-screen') {
-        document.getElementById('envelope-balloon-wrap').classList.remove('show');
-      }
+      if (id !== 'cake-screen') document.getElementById('envelope-balloon-wrap').classList.remove('show');
       const cur = document.querySelector('.screen.active');
       const style = cur ? transitionMap[cur.id + '>' + id] : null;
       if (style) playTransition(style);
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      setPageTrack(id);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (id === 'letter' && !letterStarted) { letterStarted = true; typeLetter(); }
       if (id === 'final') launchConfetti(140, 4000);
     }
 
-    // ---------- Typewriter Letter ----------
     const letterContent = `I don't know where to start because words are never enough to explain how much you mean to me. You are not just my best friend; you are my comfort person, my happiness, my biggest support, and one of the most precious parts of my life.
 
 Thank you for being there, for listening to my silly talks, for making me laugh, and for making even ordinary moments feel special.
@@ -1066,7 +1029,6 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       }
     }
 
-    // ---------- Gift Room ----------
     const gifts = [
       ['🌷', 'A little reminder', 'You are appreciated more than you know. Never forget how special you are, and never stop being your lovely, wonderful self.'],
       ['🦋', 'A wish for you', 'May this year bring you peaceful days, loud laughter, exciting adventures, and every little thing your heart has been wishing for.'],
@@ -1079,7 +1041,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       document.getElementById('giftModal').classList.add('open');
     }
 
-    // ---------- Classic Cake: Match, Candles, Safe Mic Blow, Cut Gap ----------
+    // Cake Logic
     const CANDLE_X = [132, 171, 210, 249, 288];
     const CANDLE_COLORS = ['#e63946', '#06d6a0', '#4cc9f0', '#ffd166', '#ef476f'];
     let cakeState = 'idle', candlesLit = [false,false,false,false,false], matchActive = false;
@@ -1117,15 +1079,10 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       const candle = el && el.closest ? el.closest('[data-candle-index]') : null;
       if (candle) lightCandle(Number(candle.dataset.candleIndex));
     }
-
-    window.addEventListener('pointermove', (e) => {
-      moveMatchCursor(e.clientX, e.clientY);
-    });
-
+    window.addEventListener('pointermove', (e) => moveMatchCursor(e.clientX, e.clientY));
     window.addEventListener('touchmove', (e) => {
       if (!matchActive || !e.touches.length) return;
-      const t = e.touches[0];
-      moveMatchCursor(t.clientX, t.clientY);
+      moveMatchCursor(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
     function activateMatch() {
@@ -1145,8 +1102,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
     }
     function lightCandle(i) {
       if (candlesLit[i]) return;
-      candlesLit[i] = true;
-      playCandleLightSound();
+      candlesLit[i] = true; playCandleLightSound();
       document.getElementById('flame-' + i).classList.add('lit');
       document.getElementById('warm-glow').style.opacity = (candlesLit.filter(Boolean).length / 5).toFixed(2);
       if (candlesLit.every(Boolean)) {
@@ -1180,7 +1136,6 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
         src.connect(micAnalyser);
         document.getElementById('enable-mic-btn').style.display = 'none';
         document.getElementById('mic-meter-wrap').classList.add('active');
-        showToast("Mic active! Blow gently at your screen 💨");
         const arr = new Uint8Array(micAnalyser.frequencyBinCount);
         const loop = () => {
           if (cakeState !== 'blow') return;
@@ -1211,11 +1166,10 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
 
       const rect = document.getElementById('cake-svg').getBoundingClientRect();
       CANDLE_X.forEach((sx) => {
-        const px = rect.left + (sx / 460) * rect.width;
-        const py = rect.top + (116 / 350) * rect.height;
         const puff = document.createElement('div');
         puff.className = 'smoke-puff';
-        puff.style.left = px + 'px'; puff.style.top = py + 'px';
+        puff.style.left = (rect.left + (sx / 460) * rect.width) + 'px';
+        puff.style.top = (rect.top + (116 / 350) * rect.height) + 'px';
         puff.style.setProperty('--drift', ((Math.random() - 0.5) * 40) + 'px');
         document.body.appendChild(puff);
         setTimeout(() => puff.remove(), 1600);
@@ -1226,7 +1180,6 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
         document.getElementById('cake-headline').textContent = "happy birthday Jyothi! 🎉";
         document.getElementById('cake-subline').textContent = "a special note is floating down from above!";
         document.getElementById('cut-cake-btn').style.display = 'inline-flex';
-        // Drop the note balloon from the top!
         document.getElementById('envelope-balloon-wrap').classList.add('show');
         launchConfetti(150, 4200);
       }, 450);
@@ -1263,7 +1216,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       });
     }
 
-    // ---------- Confetti Engine ----------
+    // Confetti
     let confRaf = null;
     function launchConfetti(count = 120, ms = 3200) {
       const c = document.getElementById('confetti-canvas'), ctx = c.getContext('2d');
@@ -1291,26 +1244,16 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       confRaf = requestAnimationFrame(frame);
     }
 
-    // ---------- GARDEN GAME 1: 12-Dot Glowing Heart Constellation ----------
+    // Game 1: 12-Star Heart Constellation
     const heartStars = [
-      { id: 1,  x: 210, y: 290 },
-      { id: 2,  x: 152, y: 245 },
-      { id: 3,  x: 102, y: 188 },
-      { id: 4,  x: 82,  y: 122 },
-      { id: 5,  x: 112, y: 66 },
-      { id: 6,  x: 168, y: 62 },
-      { id: 7,  x: 210, y: 108 },
-      { id: 8,  x: 252, y: 62 },
-      { id: 9,  x: 308, y: 66 },
-      { id: 10, x: 338, y: 122 },
-      { id: 11, x: 318, y: 188 },
-      { id: 12, x: 268, y: 245 }
+      { id: 1,  x: 210, y: 290 }, { id: 2,  x: 152, y: 245 }, { id: 3,  x: 102, y: 188 },
+      { id: 4,  x: 82,  y: 122 }, { id: 5,  x: 112, y: 66 },  { id: 6,  x: 168, y: 62 },
+      { id: 7,  x: 210, y: 108 }, { id: 8,  x: 252, y: 62 },  { id: 9,  x: 308, y: 66 },
+      { id: 10, x: 338, y: 122 }, { id: 11, x: 318, y: 188 }, { id: 12, x: 268, y: 245 }
     ];
     let nextStar = 1;
     function drawStars() {
-      const nodes = document.getElementById('starNodes');
-      const lines = document.getElementById('starLines');
-      const glow = document.getElementById('starGlowShape');
+      const nodes = document.getElementById('starNodes'), lines = document.getElementById('starLines'), glow = document.getElementById('starGlowShape');
       nodes.innerHTML = ''; lines.innerHTML = ''; glow.innerHTML = ''; glow.style.opacity = '0';
       heartStars.forEach((s) => {
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -1325,19 +1268,13 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
     }
     function clickStar(id) {
       const expected = nextStar === 13 ? 1 : nextStar;
-      if (id !== expected) {
-        showToast(`Tap star ${expected === 1 && nextStar === 13 ? '1 to close the heart!' : expected}`);
-        return;
-      }
+      if (id !== expected) { showToast(`Tap star ${expected}`); return; }
       const lines = document.getElementById('starLines');
       if (nextStar > 1) {
-        const a = heartStars[nextStar - 2];
-        const b = nextStar === 13 ? heartStars[0] : heartStars[nextStar - 1];
+        const a = heartStars[nextStar - 2], b = nextStar === 13 ? heartStars[0] : heartStars[nextStar - 1];
         const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        l.setAttribute('x1', a.x); l.setAttribute('y1', a.y);
-        l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
-        l.setAttribute('stroke', '#ffd166'); l.setAttribute('stroke-width', '3.5');
-        l.setAttribute('stroke-linecap', 'round');
+        l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
+        l.setAttribute('stroke', '#ffd166'); l.setAttribute('stroke-width', '3.5'); l.setAttribute('stroke-linecap', 'round');
         lines.appendChild(l);
       }
       if (nextStar === 13) {
@@ -1347,42 +1284,30 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
           <text x="210" y="182" text-anchor="middle" fill="#fff3c4" font-family="Pacifico,cursive" font-size="26">Jyothi</text>`;
         glow.style.opacity = '1';
         document.getElementById('starStatus').innerHTML = '💗 You drew a glowing Heart! <b>Forever special, Jyothi!</b>';
-        launchConfetti(120, 3200);
-        nextStar = 14;
-        return;
+        launchConfetti(120, 3200); nextStar = 14; return;
       }
       nextStar++;
       document.getElementById('starStatus').innerHTML = nextStar === 13
         ? 'Now tap star <b>1</b> again to close the glowing Heart! ✨'
         : `Awesome! Next, tap star <b>${nextStar}</b> ⭐`;
     }
-    function resetStars() {
-      nextStar = 1; drawStars();
-      document.getElementById('starStatus').innerHTML = 'Tap star <b>1</b> to reveal a beautiful secret shape!';
-    }
+    function resetStars() { nextStar = 1; drawStars(); document.getElementById('starStatus').innerHTML = 'Tap star <b>1</b> to reveal a beautiful secret shape!'; }
     drawStars();
 
-    // ---------- GARDEN GAME 2: Pop Balloons -> "You" "are" "very" "special" "to me" ----------
+    // Game 2: 5 Pop Balloons
     const balloonWords = [
-      { col: '#e63946', word: 'You' },
-      { col: '#f77f00', word: 'are' },
-      { col: '#06d6a0', word: 'very' },
-      { col: '#4cc9f0', word: 'special' },
-      { col: '#ef476f', word: 'to me' }
+      { col: '#e63946', word: 'You' }, { col: '#f77f00', word: 'are' },
+      { col: '#06d6a0', word: 'very' }, { col: '#4cc9f0', word: 'special' }, { col: '#ef476f', word: 'to me' }
     ];
     let poppedCount = 0;
     function initBalloons() {
-      const grid = document.getElementById('popGrid'); grid.innerHTML = '';
-      poppedCount = 0;
+      const grid = document.getElementById('popGrid'); grid.innerHTML = ''; poppedCount = 0;
       balloonWords.forEach((b, i) => {
         const btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'pop-balloon';
-        btn.style.background = b.col; btn.textContent = i + 1;
+        btn.type = 'button'; btn.className = 'pop-balloon'; btn.style.background = b.col; btn.textContent = i + 1;
         btn.onclick = () => {
           if (btn.classList.contains('popped')) return;
-          btn.classList.add('popped');
-          btn.textContent = b.word;
-          poppedCount++;
+          btn.classList.add('popped'); btn.textContent = b.word; poppedCount++;
           if (poppedCount === 5) {
             document.getElementById('popMessage').innerHTML = '<b>You are very special to me, Jyothi! 💗</b>';
             launchConfetti(80, 2200);
@@ -1395,18 +1320,146 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
     }
     initBalloons();
 
-    // ---------- GARDEN GAME 3: Memory Match ----------
+    // =========================================
+    // PHOTO VAULT: ALL 7 PHOTOS + SMOOTH TRANSITIONS
+    // =========================================
+    const VAULT_PHOTOS = [
+      { src: 'jyo.jpeg',  caption: 'Timeless grace in monochrome — forever unforgettable 🖤✨' },
+      { src: 'jyo1.jpeg', caption: 'A calm smile that makes every ordinary day feel bright 💫' },
+      { src: 'jyo2.jpeg', caption: 'Looking lovely in blue — pure elegance and kindness 💙' },
+      { src: 'jyo3.jpeg', caption: 'My favourite comfort person, always glowing effortlessly 💗' },
+      { src: 'jyo4.jpeg', caption: 'Sweetest smile, prettiest heart — never stop shining 🌸' },
+      { src: 'jyo5.jpeg', caption: 'Simple, genuine, and endlessly special to me 🌷' },
+      { src: 'jyo6.jpeg', caption: 'Happy Birthday, Jyothi! Here’s to a lifetime of smiles 🎉❤️' }
+    ];
+
+    let vaultIdx = 0;
+    let vaultAnimating = false;
+    let autoPlayTimer = null;
+
+    function buildVaultDots() {
+      const dotsWrap = document.getElementById('vaultDots');
+      dotsWrap.innerHTML = '';
+      VAULT_PHOTOS.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'vault-dot' + (idx === vaultIdx ? ' active' : '');
+        dot.setAttribute('aria-label', `View photo ${idx + 1}`);
+        dot.onclick = () => {
+          if (idx === vaultIdx || vaultAnimating) return;
+          transitionToVaultPhoto(idx, idx > vaultIdx ? 1 : -1);
+        };
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateVaultDots() {
+      document.querySelectorAll('#vaultDots .vault-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === vaultIdx);
+      });
+    }
+
+    function transitionToVaultPhoto(newIdx, dir = 1) {
+      if (vaultAnimating) return;
+      vaultAnimating = true;
+      const img = document.getElementById('vaultImg');
+      const cap = document.getElementById('vaultCaption');
+
+      img.classList.add(dir >= 0 ? 'slide-out-left' : 'slide-out-right');
+      cap.classList.add('fade-out');
+
+      setTimeout(() => {
+        vaultIdx = (newIdx + VAULT_PHOTOS.length) % VAULT_PHOTOS.length;
+        const item = VAULT_PHOTOS[vaultIdx];
+
+        img.classList.remove('slide-out-left', 'slide-out-right');
+        img.classList.add(dir >= 0 ? 'slide-in-start-right' : 'slide-in-start-left');
+        img.src = item.src;
+        cap.textContent = item.caption;
+        document.getElementById('vaultCounter').textContent = `${vaultIdx + 1} / ${VAULT_PHOTOS.length}`;
+        updateVaultDots();
+
+        // Force reflow so the slide-in transition animates cleanly
+        void img.offsetWidth;
+        img.classList.remove('slide-in-start-right', 'slide-in-start-left');
+        cap.classList.remove('fade-out');
+
+        setTimeout(() => { vaultAnimating = false; }, 480);
+      }, 280);
+    }
+
+    function stepVault(dir) {
+      transitionToVaultPhoto(vaultIdx + dir, dir);
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById('autoPlayBtn');
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        btn.classList.remove('playing');
+        btn.textContent = '▶ Auto-Play';
+      } else {
+        btn.classList.add('playing');
+        btn.textContent = '⏸ Pause';
+        autoPlayTimer = setInterval(() => {
+          stepVault(1);
+        }, 3200);
+      }
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const btn = document.getElementById('autoPlayBtn');
+      if (btn) {
+        btn.classList.remove('playing');
+        btn.textContent = '▶ Auto-Play';
+      }
+    }
+
+    function openPhotoVault() {
+      vaultIdx = 0;
+      const item = VAULT_PHOTOS[0];
+      document.getElementById('vaultImg').src = item.src;
+      document.getElementById('vaultCaption').textContent = item.caption;
+      document.getElementById('vaultCounter').textContent = `1 / ${VAULT_PHOTOS.length}`;
+      buildVaultDots();
+      document.getElementById('photoVaultModal').classList.add('open');
+      launchConfetti(100, 2600);
+    }
+
+    function closePhotoVault() {
+      stopAutoPlay();
+      document.getElementById('photoVaultModal').classList.remove('open');
+    }
+
+    // Touch swipe support on Polaroid gallery
+    let touchStartX = 0;
+    const polaroidEl = document.querySelector('.polaroid');
+    if (polaroidEl) {
+      polaroidEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      polaroidEl.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) stepVault(diff < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    // Game 3: 6-Pair Memory Match
     const memIcons = ['🎂','🎁','🎈','💗','⭐','🌷'];
     let memFlipped = [], memMatched = 0;
     function initMemoryGame() {
       const deck = [...memIcons, ...memIcons].sort(() => Math.random() - 0.5);
       const grid = document.getElementById('memGrid'); grid.innerHTML = '';
       memFlipped = []; memMatched = 0;
-      document.getElementById('memStatus').textContent = 'Find all 6 matching pairs!';
+      document.getElementById('memStatus').textContent = 'Find all 6 matching pairs to unlock the Photo Vault! 📸';
       deck.forEach(icon => {
         const btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'mem-card'; btn.textContent = '?';
-        btn.dataset.icon = icon;
+        btn.type = 'button'; btn.className = 'mem-card'; btn.textContent = '?'; btn.dataset.icon = icon;
         btn.onclick = () => {
           if (btn.classList.contains('flipped') || btn.classList.contains('matched') || memFlipped.length === 2) return;
           btn.classList.add('flipped'); btn.textContent = icon; memFlipped.push(btn);
@@ -1415,8 +1468,10 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
             if (a.dataset.icon === b.dataset.icon) {
               a.classList.add('matched'); b.classList.add('matched'); memFlipped = []; memMatched++;
               if (memMatched === 6) {
-                document.getElementById('memStatus').textContent = 'You matched them all! Happy Birthday Jyothi! 🎉';
-                launchConfetti(100, 2600);
+                document.getElementById('memStatus').textContent = 'You matched them all! Photo Vault unlocked 🎉';
+                document.getElementById('vaultBtn').style.display = 'inline-flex';
+                launchConfetti(120, 3000);
+                setTimeout(openPhotoVault, 550);
               }
             } else {
               setTimeout(() => {
@@ -1431,72 +1486,6 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       });
     }
     initMemoryGame();
-
-    // ---------- VOICE WISH (Unified Dropdown: Telugu, Hindi, Tamil, Kannada, Malayalam, English) ----------
-    let currentLang = 'te';
-    const wishMap = {
-      te: {
-        code: 'te-IN',
-        display: "Happy Birthday, Jyothi! You are very special to me. I wish your life is always filled with happiness, laughter, and joy. May all your dreams come true!",
-        text: "పుట్టినరోజు శుభాకాంక్షలు జ్యోతి! నువ్వు నాకు చాలా స్పెషల్. నీ జీవితం ఎప్పుడూ ఆనందంతో, నవ్వులతో మరియు సంతోషంతో నిండిపోవాలని కోరుకుంటున్నాను. నీ కలలన్నీ నెరవేరాలి!"
-      }
-    };
-    function populateVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const sel = document.getElementById('voiceSelect');
-      const all = window.speechSynthesis.getVoices();
-      const targetPrefix = wishMap[currentLang].code.slice(0, 2);
-      sel.innerHTML = '';
-      all.forEach((v, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx; opt.textContent = `${v.name} (${v.lang})`;
-        if (v.lang.toLowerCase().startsWith(targetPrefix)) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-      populateVoices();
-    }
-    function onLanguageChange(lang) {
-      currentLang = lang;
-      document.getElementById('voicePreview').textContent = wishMap[lang].display || wishMap[lang].text;
-      populateVoices();
-    }
-    onLanguageChange('te');
-
-    function speakWish() {
-      if (!('speechSynthesis' in window)) { showToast('Voice not supported on this browser.'); return; }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(wishMap[currentLang].text);
-      const all = window.speechSynthesis.getVoices();
-      const selIdx = document.getElementById('voiceSelect').value;
-      if (all[selIdx]) u.voice = all[selIdx];
-      u.lang = wishMap[currentLang].code;
-      u.rate = 0.92; u.pitch = 1.06;
-      u.onstart = () => {
-        isSpeakingWish = true;
-        duckMusic(true);
-        document.getElementById('soundStatus').textContent = 'Playing your Telugu/selected voice wish…';
-      };
-      u.onend = () => {
-        isSpeakingWish = false;
-        duckMusic(false);
-        document.getElementById('soundStatus').textContent = 'Sent with love 💗';
-      };
-      u.onerror = () => {
-        isSpeakingWish = false;
-        duckMusic(false);
-        document.getElementById('soundStatus').textContent = 'Could not play voice — try choosing another voice above.';
-      };
-      window.speechSynthesis.speak(u);
-    }
-    function stopWish() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      isSpeakingWish = false;
-      duckMusic(false);
-      document.getElementById('soundStatus').textContent = 'Stopped.';
-    }
   </script>
 </body>
 </html>
