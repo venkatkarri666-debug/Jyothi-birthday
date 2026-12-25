@@ -116,6 +116,7 @@
     }
     .curtain.left { left: 0; border-right: 4px solid var(--gold); }
     .curtain.right { right: 0; border-left: 4px solid var(--gold); }
+    #vaultLock.unlocked { pointer-events: none; }
     #vaultLock.unlocked .curtain.left { transform: translateX(-105%); }
     #vaultLock.unlocked .curtain.right { transform: translateX(105%); }
     #vaultLock.unlocked .lock-card { opacity: 0; transform: scale(0.88) translateY(-20px); pointer-events: none; }
@@ -258,8 +259,8 @@
       width: 100%; height: 100%;
       object-fit: cover; object-position: center 20%;
       border-radius: 8px; display: block;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     .polaroid-img-wrap img.slide-out-left { opacity: 0; transform: translateX(-28px) scale(0.95); }
@@ -275,7 +276,7 @@
       line-height: 1.25;
       min-height: 2.6em;
       display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .polaroid-caption.fade-out { opacity: 0; transform: translateY(6px); }
 
@@ -511,7 +512,7 @@
   </svg>
 
   <!-- Falling Red Balloon Carrying Note -->
-  <div id="envelope-balloon-wrap" role="button" tabindex="0" onclick="openCardModal()">
+  <div id="envelope-balloon-wrap" role="button" tabindex="0" onclick="openCardModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardModal();}">
     <svg width="96" height="142" viewBox="0 0 110 155" style="filter:drop-shadow(0 12px 18px rgba(0,0,0,0.45));">
       <path d="M 55 82 Q 50 98 55 112" stroke="#fff" stroke-width="2" fill="none"/>
       <ellipse cx="55" cy="44" rx="32" ry="38" fill="#e63946"/>
@@ -775,7 +776,7 @@
     </div>
   </section>
 
-  <!-- 8. ENCHANTED GARDEN (Telugu Voice Wish Removed) -->
+  <!-- 8. ENCHANTED GARDEN -->
   <section class="screen" id="enchanted">
     <div class="wrap">
       <div class="eyebrow">Games & Surprises</div>
@@ -860,7 +861,7 @@
 
       <div class="polaroid">
         <div class="polaroid-img-wrap">
-          <img id="vaultImg" src="jyo.jpeg" alt="Jyothi Birthday Memory" onerror="this.src='https://placehold.co/480x600/0f564c/ffd166?text=Jyothi+%E2%9C%A8'">
+          <img id="vaultImg" src="jyo.jpeg" alt="Jyothi Birthday Memory">
         </div>
         <div class="polaroid-caption" id="vaultCaption">Loading memory...</div>
       </div>
@@ -911,7 +912,7 @@
       const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
       bp.frequency.setValueAtTime(1600, now); bp.frequency.exponentialRampToValueAtTime(3600, now + dur); bp.Q.value = 1.4;
       const g = audioCtx.createGain(); g.gain.setValueAtTime(0.01, now); g.gain.linearRampToValueAtTime(0.65, now + 0.04); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination); src.start(now);
+      src.connect(bp); bp.connect(g); bp.connect(audioCtx.destination); src.start(now);
     }
 
     function playCandleLightSound() {
@@ -936,32 +937,51 @@
 
     // Vault Lock (PIN: 2412)
     let enteredPin = '';
+    let vaultUnlocked = false;
     function updatePinDots() {
       document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < enteredPin.length));
     }
     function pinClear() { enteredPin = ''; updatePinDots(); document.getElementById('pinError').textContent = ''; }
     function pinBackspace() { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
     function pinPress(d) {
+      if (vaultUnlocked) return;
       ensureAudio();
       if (enteredPin.length >= 4) return;
       enteredPin += d; updatePinDots();
       if (enteredPin.length === 4) {
         if (enteredPin === '2412') {
-          document.getElementById('vaultLock').classList.add('unlocked');
+          vaultUnlocked = true;
+          const lock = document.getElementById('vaultLock');
+          lock.classList.add('unlocked');
+          lock.setAttribute('aria-hidden', 'true');
+          lock.inert = true;
           launchConfetti(90, 2600);
-          setTimeout(() => { document.getElementById('vaultLock').style.display = 'none'; }, 1250);
+          setTimeout(() => { lock.style.display = 'none'; }, 1250);
         } else {
           document.getElementById('pinError').textContent = 'Oops! Try the secret PIN again 💗';
           setTimeout(pinClear, 600);
         }
       }
     }
+
+    function closeAllModals() {
+      stopAutoPlay();
+      document.querySelectorAll('.modal-bg.open').forEach((m) => m.classList.remove('open'));
+    }
+
     document.addEventListener('keydown', (e) => {
-      const lock = document.getElementById('vaultLock');
-      if (lock.style.display === 'none') return;
-      if (/^\d$/.test(e.key)) pinPress(e.key);
-      else if (e.key === 'Backspace') pinBackspace();
-      else if (e.key === 'Escape') pinClear();
+      if (e.key === 'Escape') {
+        const hasOpenModal = document.querySelector('.modal-bg.open');
+        if (hasOpenModal) {
+          closeAllModals();
+          return;
+        }
+      }
+      if (!vaultUnlocked) {
+        if (/^\d$/.test(e.key)) pinPress(e.key);
+        else if (e.key === 'Backspace') pinBackspace();
+        else if (e.key === 'Escape') pinClear();
+      }
     });
 
     // Transitions
@@ -974,10 +994,12 @@
       'final>enchanted': 'petals'
     };
     let navLocked = false;
+    let navTimer = null;
     function playTransition(style) {
       const fx = document.getElementById('transitionFX');
       fx.className = ''; fx.innerHTML = '';
-      if (!style) return;
+      if (navTimer) clearTimeout(navTimer);
+      if (!style) { navLocked = false; return; }
       fx.className = 'play ' + style;
       const icons = style === 'balloon' ? ['🎈','🎈','🎀','🎈','🎈'] :
                     style === 'sparkle' ? ['✨','✦','💫','💖','✨','✧'] :
@@ -993,14 +1015,19 @@
         fx.appendChild(el);
       });
       navLocked = true;
-      setTimeout(() => { fx.className = ''; fx.innerHTML = ''; navLocked = false; }, 1150);
+      navTimer = setTimeout(() => { fx.className = ''; fx.innerHTML = ''; navLocked = false; }, 1150);
     }
 
     let letterStarted = false;
     function go(id) {
       if (navLocked) return;
-      if (id !== 'cake-screen') document.getElementById('envelope-balloon-wrap').classList.remove('show');
       const cur = document.querySelector('.screen.active');
+      if (cur && cur.id === 'cake-screen' && id !== 'cake-screen') {
+        stopMic();
+        matchActive = false;
+        document.getElementById('match-cursor').classList.remove('active');
+        document.getElementById('envelope-balloon-wrap').classList.remove('show');
+      }
       const style = cur ? transitionMap[cur.id + '>' + id] : null;
       if (style) playTransition(style);
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -1130,6 +1157,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
           showToast("Mic not supported here — tap Blow Out Candles!"); return;
         }
         ensureAudio();
+        stopMic();
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const src = audioCtx.createMediaStreamSource(micStream);
         micAnalyser = audioCtx.createAnalyser(); micAnalyser.fftSize = 256;
@@ -1149,8 +1177,10 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       } catch { showToast("Mic permission declined — tap Blow Out Candles!"); }
     }
     function stopMic() {
-      if (micRaf) cancelAnimationFrame(micRaf);
+      if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
       if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      micAnalyser = null;
+      document.getElementById('mic-fill').style.width = '0%';
       document.getElementById('mic-meter-wrap').classList.remove('active');
     }
     window.addEventListener('keydown', (e) => { if (e.code === 'Space' && cakeState === 'blow') { e.preventDefault(); extinguishCandles(); } });
@@ -1218,6 +1248,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
 
     // Confetti
     let confRaf = null;
+    let confActive = false;
     function launchConfetti(count = 120, ms = 3200) {
       const c = document.getElementById('confetti-canvas'), ctx = c.getContext('2d');
       c.width = window.innerWidth; c.height = window.innerHeight;
@@ -1230,6 +1261,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
         rot: Math.random() * 360, vr: (Math.random() - 0.5) * 8
       }));
       const end = performance.now() + ms;
+      confActive = true;
       function frame(now) {
         ctx.clearRect(0, 0, c.width, c.height);
         parts.forEach(p => {
@@ -1238,11 +1270,16 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
           ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
         });
         if (now < end) confRaf = requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, c.width, c.height);
+        else { confActive = false; ctx.clearRect(0, 0, c.width, c.height); }
       }
       if (confRaf) cancelAnimationFrame(confRaf);
       confRaf = requestAnimationFrame(frame);
     }
+    window.addEventListener('resize', () => {
+      if (!confActive) return;
+      const c = document.getElementById('confetti-canvas');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+    });
 
     // Game 1: 12-Star Heart Constellation
     const heartStars = [
@@ -1332,10 +1369,30 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
       { src: 'jyo5.jpeg', caption: 'Simple, genuine, and endlessly special to me 🌷' },
       { src: 'jyo6.jpeg', caption: 'Happy Birthday, Jyothi! Here’s to a lifetime of smiles 🎉❤️' }
     ];
+    const VAULT_FALLBACK = 'https://placehold.co/480x600/0f564c/ffd166?text=Jyothi+%E2%9C%A8';
 
     let vaultIdx = 0;
-    let vaultAnimating = false;
+    let vaultToken = 0;
+    let vaultSwapTimer = null;
+    let vaultResetTimer = null;
     let autoPlayTimer = null;
+
+    const vaultImgEl = document.getElementById('vaultImg');
+    vaultImgEl.addEventListener('error', () => {
+      if (vaultImgEl.dataset.fallbackApplied === '1') return;
+      vaultImgEl.dataset.fallbackApplied = '1';
+      vaultImgEl.src = VAULT_FALLBACK;
+    });
+
+    function setVaultImageSource(src) {
+      vaultImgEl.dataset.fallbackApplied = '0';
+      vaultImgEl.src = src;
+    }
+
+    function clearVaultTimers() {
+      if (vaultSwapTimer) { clearTimeout(vaultSwapTimer); vaultSwapTimer = null; }
+      if (vaultResetTimer) { clearTimeout(vaultResetTimer); vaultResetTimer = null; }
+    }
 
     function buildVaultDots() {
       const dotsWrap = document.getElementById('vaultDots');
@@ -1346,7 +1403,7 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
         dot.className = 'vault-dot' + (idx === vaultIdx ? ' active' : '');
         dot.setAttribute('aria-label', `View photo ${idx + 1}`);
         dot.onclick = () => {
-          if (idx === vaultIdx || vaultAnimating) return;
+          if (idx === vaultIdx) return;
           transitionToVaultPhoto(idx, idx > vaultIdx ? 1 : -1);
         };
         dotsWrap.appendChild(dot);
@@ -1360,32 +1417,36 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
     }
 
     function transitionToVaultPhoto(newIdx, dir = 1) {
-      if (vaultAnimating) return;
-      vaultAnimating = true;
-      const img = document.getElementById('vaultImg');
+      clearVaultTimers();
+      const token = ++vaultToken;
       const cap = document.getElementById('vaultCaption');
 
-      img.classList.add(dir >= 0 ? 'slide-out-left' : 'slide-out-right');
+      vaultImgEl.classList.remove('slide-in-start-left', 'slide-in-start-right');
+      vaultImgEl.classList.add(dir >= 0 ? 'slide-out-left' : 'slide-out-right');
       cap.classList.add('fade-out');
 
-      setTimeout(() => {
-        vaultIdx = (newIdx + VAULT_PHOTOS.length) % VAULT_PHOTOS.length;
+      vaultSwapTimer = setTimeout(() => {
+        if (token !== vaultToken) return;
+        vaultIdx = ((newIdx % VAULT_PHOTOS.length) + VAULT_PHOTOS.length) % VAULT_PHOTOS.length;
         const item = VAULT_PHOTOS[vaultIdx];
 
-        img.classList.remove('slide-out-left', 'slide-out-right');
-        img.classList.add(dir >= 0 ? 'slide-in-start-right' : 'slide-in-start-left');
-        img.src = item.src;
+        vaultImgEl.classList.remove('slide-out-left', 'slide-out-right');
+        vaultImgEl.classList.add(dir >= 0 ? 'slide-in-start-right' : 'slide-in-start-left');
+        setVaultImageSource(item.src);
         cap.textContent = item.caption;
         document.getElementById('vaultCounter').textContent = `${vaultIdx + 1} / ${VAULT_PHOTOS.length}`;
         updateVaultDots();
 
-        // Force reflow so the slide-in transition animates cleanly
-        void img.offsetWidth;
-        img.classList.remove('slide-in-start-right', 'slide-in-start-left');
+        void vaultImgEl.offsetWidth;
+        vaultImgEl.classList.remove('slide-in-start-right', 'slide-in-start-left');
         cap.classList.remove('fade-out');
 
-        setTimeout(() => { vaultAnimating = false; }, 480);
-      }, 280);
+        vaultResetTimer = setTimeout(() => {
+          if (token !== vaultToken) return;
+          vaultSwapTimer = null;
+          vaultResetTimer = null;
+        }, 480);
+      }, 260);
     }
 
     function stepVault(dir) {
@@ -1395,16 +1456,13 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
     function toggleAutoPlay() {
       const btn = document.getElementById('autoPlayBtn');
       if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-        btn.classList.remove('playing');
-        btn.textContent = '▶ Auto-Play';
+        stopAutoPlay();
       } else {
         btn.classList.add('playing');
         btn.textContent = '⏸ Pause';
         autoPlayTimer = setInterval(() => {
           stepVault(1);
-        }, 3200);
+        }, 3400);
       }
     }
 
@@ -1421,9 +1479,13 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
     }
 
     function openPhotoVault() {
+      clearVaultTimers();
+      vaultToken++;
       vaultIdx = 0;
       const item = VAULT_PHOTOS[0];
-      document.getElementById('vaultImg').src = item.src;
+      vaultImgEl.classList.remove('slide-out-left', 'slide-out-right', 'slide-in-start-left', 'slide-in-start-right');
+      document.getElementById('vaultCaption').classList.remove('fade-out');
+      setVaultImageSource(item.src);
       document.getElementById('vaultCaption').textContent = item.caption;
       document.getElementById('vaultCounter').textContent = `1 / ${VAULT_PHOTOS.length}`;
       buildVaultDots();
@@ -1433,6 +1495,8 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
 
     function closePhotoVault() {
       stopAutoPlay();
+      clearVaultTimers();
+      vaultToken++;
       document.getElementById('photoVaultModal').classList.remove('open');
     }
 
@@ -1489,3 +1553,4 @@ You are my whole world, my forever best friend. Happiest birthday, Jyothi! 🎂�
   </script>
 </body>
 </html>
+```[cite: 1]
